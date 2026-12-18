@@ -1,0 +1,24 @@
+name: Build y tests
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Instalar XcodeGen
+        run: brew install xcodegen
+      - name: Generar el proyecto de Xcode
+        run: xcodegen generate
+      - name: Compilar y correr tests en el simulador
+        run: |
+          set -o pipefail
+          xcodebuild test \
+            -project CuantoTome.xcodeproj \
+            -scheme CuantoTome \
+            -destination 'platform=iOS Simulator,name=iPhone 16,OS=latest' \
+            CODE_SIGNING_ALLOWED=NO | tail -n 80

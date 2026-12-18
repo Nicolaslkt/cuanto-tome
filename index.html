@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1659b8">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Cuánto tomé">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<title>¿Cuánto tomé?</title>
+
+
+<style>
+@font-face{font-family:Anton;src:url(fonts/anton.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Inter;font-weight:400;src:url(fonts/inter-400.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Inter;font-weight:500;src:url(fonts/inter-500.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Inter;font-weight:600;src:url(fonts/inter-600.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Inter;font-weight:700;src:url(fonts/inter-700.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Inter;font-weight:800 900;src:url(fonts/inter-800.woff2) format("woff2");font-display:swap}
+:root{color-scheme:dark;--bg:#170e09;--glow:#3a2010;--beer:#f5a623;--fer:#8a4b2a;--ink:#f6efe8;--phone:#000;--card:#1c1c1e;--card2:#2c2c2e;--sub:#98989f;--sep:#38383a;--red:#ff453a;--blue:#0a84ff}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 30%,var(--glow),var(--bg) 70%);color:var(--ink);font:16px/1.45 Inter,-apple-system,system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;padding:24px 16px 40px;overflow-x:clip}
+header{text-align:center;max-width:560px;margin-bottom:22px}
+h1{font-size:clamp(32px,6vw,46px);line-height:1.05;margin:0 0 8px;font-weight:800}
+header p{margin:0;color:#c9b8a8}
+.phone{width:min(390px,100%);height:min(800px,calc(100vh - 60px));min-height:640px;background:var(--phone);border-radius:52px;border:10px solid #2a2a2c;box-shadow:0 0 0 2px #4a4a4c,0 30px 80px #000c,0 0 120px #f5a62322;position:relative;overflow:hidden;display:flex;flex-direction:column}
+.status{height:44px;flex:none;display:flex;justify-content:space-between;align-items:center;padding:0 28px;font-size:15px;font-weight:600}
+.island{width:110px;height:30px;background:#111;border-radius:20px}
+main{flex:1;overflow-y:auto;padding:0 16px 16px}
+.title{font-size:32px;font-weight:800;margin:8px 0 16px;display:flex;justify-content:space-between;align-items:center}
+.title button{font-size:15px}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.drink{width:100%;display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:22px;margin-bottom:12px;text-align:left;transition:transform .1s}
+.drink:active{transform:scale(.97)}
+.drink.cerveza{background:#f5a6232e}.drink.fernet{background:#8a4b2a40}.drink.vino{background:#9b1c3e38}
+.drink svg{width:50px;height:50px;flex:none}
+.drink b{display:block;font-size:22px}
+.drink small{color:var(--sub);font-size:14px}
+.drink .plus{margin-left:auto;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-size:28px;font-weight:600;color:#000}
+.cerveza .plus{background:var(--beer)}.fernet .plus{background:#b8693d}.vino .plus{background:#c8325a}
+.undo{display:block;margin:4px auto 0;background:#ff453a26;color:var(--red);padding:10px 16px;border-radius:12px;font-weight:600;font-size:15px;min-height:44px}
+.big{margin-top:26px;background:var(--card);border-radius:18px;padding:16px;text-align:center}
+.big .n{font-size:52px;font-weight:800;line-height:1;color:var(--beer)}
+.big p{margin:6px 0 0;color:var(--sub);font-size:14px}
+.sec{color:var(--sub);font-size:13px;margin:18px 4px 6px}
+.list{background:var(--card);border-radius:12px;overflow:hidden}
+.row{display:flex;align-items:center;gap:10px;padding:11px 14px;border-bottom:1px solid var(--sep);min-height:44px}
+.row:last-child{border:0}
+.row .t{margin-left:auto;color:var(--sub);font-variant-numeric:tabular-nums}
+.row .del{color:var(--red);font-size:14px;padding:6px 4px;min-height:36px}
+.dot{width:10px;height:10px;border-radius:50%;flex:none}
+.dot.cerveza{background:var(--beer)}.dot.fernet{background:#b8693d}.dot.vino{background:#c8325a}
+.empty{text-align:center;color:var(--sub);padding:60px 20px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{background:var(--card);border-radius:16px;padding:14px;text-align:center}
+.tile .n{font-size:40px;font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums}
+.tile.cerveza .n{color:var(--beer)}.tile.fernet .n{color:#d08250}.tile.vino .n{color:#e04b74}
+.tiles3{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.tiles3 .tile{padding:12px 6px}.tiles3 .tile .n{font-size:34px}
+.tile small{display:block;color:var(--sub);font-size:13px}
+select,input{font:inherit;font-size:16px;color:var(--ink);background:var(--card2);border:0;border-radius:10px;padding:8px 10px;min-height:40px}
+.chart{background:var(--card);border-radius:16px;padding:14px 10px 8px}
+.bars{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;height:150px;align-items:end}
+.bar{display:flex;flex-direction:column-reverse;height:100%;justify-content:flex-start}
+.bar i{display:block;border-radius:3px 3px 0 0}
+.bar i+i{border-radius:3px 3px 0 0;margin-bottom:1px}
+.lbl{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;font-size:10px;color:var(--sub);text-align:center;margin-top:4px}
+.key{display:flex;gap:14px;justify-content:center;font-size:13px;color:var(--sub);margin-top:8px}
+.key span{display:flex;align-items:center;gap:6px}
+nav{flex:none;display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--sep);background:#121212f2;padding:6px 0 22px}
+nav button{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;color:var(--sub);min-height:44px}
+nav button svg{width:26px;height:26px}
+nav button[aria-selected=true]{color:var(--beer)}
+.sheet{position:absolute;inset:0;background:#0009;display:none;align-items:flex-end}
+.sheet.on{display:flex}
+.sheet form{width:100%;background:var(--card);border-radius:18px 18px 0 0;padding:16px 16px 34px}
+.sheet .hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.sheet .hd b{font-size:17px}
+.sheet .hd button{color:var(--blue);font-size:17px;min-height:44px}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--card2);border-radius:10px;padding:2px;margin-bottom:12px}
+.seg button{padding:8px;border-radius:8px;min-height:40px}
+.seg button[aria-pressed=true]{background:#636366}
+.field{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--sep)}
+.step{display:flex;align-items:center;gap:6px}
+.step button{width:44px;height:36px;background:var(--card2);border-radius:8px;font-size:20px}
+.sgrp{display:flex;align-items:center;gap:8px}.sgrp>span{width:58px;flex:none;color:var(--sub);font-size:14px}.sgrp .chips{margin-bottom:6px}
+#segS{margin-bottom:8px}
+.lab{color:var(--sub);font-size:13px;margin:4px 2px 6px}
+#brand{width:100%;margin-bottom:8px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.chips button{background:var(--card2);border-radius:16px;padding:6px 12px;font-size:14px;min-height:34px}
+.go{display:block;width:100%;margin-top:16px;background:var(--beer);color:#000;font-weight:700;font-size:17px;border-radius:14px;padding:14px;min-height:50px}
+.meter{display:flex;height:14px;border-radius:7px;overflow:hidden;background:var(--card2);margin:8px 0 6px}
+.meter i{display:block}
+.split{display:flex;justify-content:space-between;font-size:14px;color:var(--sub)}
+.note{color:#a8968a;font-size:13px;margin-top:16px;text-align:center;max-width:420px}
+.note button{color:var(--beer);text-decoration:underline;font-size:13px}
+/* Estilo moderno en azules y celestes: tarjetas de vidrio, esquinas suaves, sin sombras duras */
+:root{--sky:#7dd3fc;--sky2:#38bdf8;--ice:#e0f2fe;--peri:#6e8bff;--deep:#06204a;--card:#ffffff14;--card2:#ffffff1f;--line:#ffffff26;--sub:#cfe8ff;--sep:#ffffff1a;--blue:#7dd3fc;--disp:Anton,'Bebas Neue',Impact,'Arial Narrow',sans-serif}
+body{background:radial-gradient(ellipse at 50% -10%,#4fb3f6 0%,#1e64c8 35%,#0a2a63 70%,#061a3a 100%)}
+h1,.title,.drink b,.big .n,.tile .n,.go,nav button,.sheet .hd #sheetTitle{font-family:var(--disp);font-weight:400;text-transform:uppercase;letter-spacing:.02em}
+h1{font-size:clamp(44px,9vw,64px);color:#fff}
+header p{color:var(--ice)}
+.phone{background:linear-gradient(170deg,#2a8be8 0%,#1659b8 28%,#0b3478 60%,#071f4d 100%);border-color:#04122d;box-shadow:0 0 0 1px #7dd3fc55,0 30px 80px #0009,0 0 140px #38bdf855}
+.title{font-size:40px;line-height:1;color:#fff;margin:10px 0 18px}
+.title #openAdd{font-family:Inter,sans-serif;text-transform:none;font-size:15px;font-weight:700;color:var(--sky)!important;letter-spacing:0}
+.card,.drink,.big,.list,.chart,.tile{background:var(--card);border:1px solid var(--line);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.drink{border-radius:20px;padding:12px 14px;box-shadow:0 8px 24px #0003;transition:transform .12s,background .2s}
+.drink:hover{background:var(--card2)}
+.drink:active{transform:scale(.97)}
+.drink.cerveza,.drink.fernet,.drink.vino{background:var(--card)}
+.drink{border-left:4px solid var(--c)}
+.drink.cerveza{--c:#ffa41b}.drink.fernet{--c:#e8875a}.drink.vino{--c:#ff4d8d}
+.drink.cerveza,.drink.fernet,.drink.vino{background:linear-gradient(90deg,color-mix(in srgb,var(--c) 26%,transparent),var(--card) 70%)}
+.drink svg{width:52px;height:52px}
+.drink b{font-size:28px;line-height:1;color:#fff}
+.drink small{display:block;line-height:1.35;margin-top:3px;color:var(--sub);font-weight:500;font-size:14px}
+.drink .plus{background:var(--c)!important;color:var(--deep);font-family:Inter,sans-serif;font-weight:800;font-size:26px;border-radius:50%;width:44px;height:44px;box-shadow:0 4px 14px #0004}
+.undo{border-radius:999px;font-size:15px;font-weight:600;padding:10px 18px;border:1px solid var(--line)}
+.undo[data-repeat]{background:var(--sky)!important;color:var(--deep)!important;border-color:transparent}
+.undo#undo{background:var(--card);color:#fff}
+.big{border-radius:20px}
+.big .n{font-size:72px;color:#fff}
+.big p{color:var(--sub);font-size:15px}
+.sec{color:var(--sky);font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin:22px 4px 8px}
+.list,.chart,.tile{border-radius:18px}
+.row{border-color:var(--sep);font-size:16px}
+.row .t{color:var(--ice)}
+.tile small{font-size:14px;line-height:1.3;color:var(--sub)}
+.tile>small:first-child{font-weight:700;color:#fff;font-size:14px}
+.tile .n{font-size:44px;line-height:1.05}
+.tiles3 .tile .n{font-size:40px}
+.tile.cerveza .n{color:#ffa41b}.tile.fernet .n{color:#e8875a}.tile.vino .n{color:#ff4d8d}
+.tile.cerveza{border-top:3px solid #ffa41b}.tile.fernet{border-top:3px solid #e8875a}.tile.vino{border-top:3px solid #ff4d8d}
+.dot.cerveza{background:#ffa41b}.dot.fernet{background:#e8875a}.dot.vino{background:#ff4d8d}
+.lbl{font-size:11px;color:var(--sub)}
+.key,.split{font-size:14px;color:var(--ice)}
+.mo{display:inline-flex;align-items:center;gap:4px;min-width:3.2em;justify-content:flex-end;color:#fff;font-weight:600;font-variant-numeric:tabular-nums}
+.mo .e{font-size:18px;line-height:1}
+nav{background:#061a3ae6;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-top:1px solid var(--line)}
+nav{padding:8px 10px 22px;gap:6px}
+nav button{font-size:14px;color:#9fb8d8;border-radius:14px;padding:6px 0;position:relative;transition:background .2s,color .2s}
+nav button[aria-selected=true]{color:var(--deep);background:var(--sky);box-shadow:0 6px 18px #38bdf866}
+nav button[aria-selected=true] svg path[stroke="#000"]{stroke:var(--sky)}
+nav button:not([aria-selected=true]):hover{color:#fff;background:#ffffff12}
+/* Selector de año: píldora sólida y menú propio con el estilo de la app */
+.yp{position:relative;font-family:Inter,sans-serif;text-transform:none;letter-spacing:0}
+#yearBtn{display:flex;align-items:center;gap:8px;min-height:40px;padding:0 14px 0 16px;border-radius:999px;background:#123a7a;border:1px solid #7dd3fc66;color:#fff;font-size:17px;font-weight:700;font-variant-numeric:tabular-nums;transition:background .15s,border-color .15s}
+#yearBtn:hover{background:#174793}
+#yearBtn[aria-expanded=true]{border-color:var(--sky);background:#174793}
+#yearBtn svg{width:12px;height:8px;color:var(--sky);transition:transform .2s}
+#yearBtn[aria-expanded=true] svg{transform:rotate(180deg)}
+.ym{position:absolute;right:0;top:calc(100% + 8px);z-index:5;min-width:140px;padding:6px;border-radius:16px;background:#0e2f66;border:1px solid #ffffff26;box-shadow:0 16px 40px #0008;display:flex;flex-direction:column;gap:2px;animation:ymIn .16s ease-out}
+.ym button{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;padding:0 12px;border-radius:10px;color:#fff;font-size:16px;font-weight:600;font-variant-numeric:tabular-nums;text-align:left}
+.ym button:hover,.ym button:focus-visible{background:#ffffff14}
+.ym button[aria-selected=true]{background:var(--sky);color:var(--deep)}
+.ym button svg{width:14px;height:10px}
+@keyframes ymIn{from{opacity:0;transform:translateY(-6px) scale(.97)}to{opacity:1;transform:none}}
+.sheet form{background:#0b2f6be6;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-top:1px solid var(--line);border-radius:24px 24px 0 0}
+.sheet .hd b{font-family:Inter,sans-serif;font-size:17px;font-weight:700}
+.sheet .hd #sheetTitle{font-size:22px;color:#fff}
+.sheet .hd button{color:var(--sky)}
+.lab{color:var(--sky);font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.seg{background:#ffffff14;border-radius:12px}
+.seg button{border-radius:10px}
+.seg button[aria-pressed=true]{background:var(--sky);color:var(--deep);font-weight:700}
+.chips button{background:#ffffff14;border:1px solid var(--line);color:#fff;font-size:15px;border-radius:999px}
+.sgrp>span,.field,.field label{color:#fff}
+.step button{background:#ffffff1f;border-radius:10px}
+input{background:#ffffff14;border:1px solid var(--line)}
+.go{font-size:22px;border-radius:16px;color:var(--deep);background:var(--sky);box-shadow:0 8px 24px #38bdf855}
+.note{color:var(--ice)}.note button{color:var(--sky)}
+/* Animaciones: barras que crecen y medidores que se llenan */
+.bar i{transition:height .8s cubic-bezier(.2,.9,.25,1.15)}
+.meter i,.rb{transition:width .9s cubic-bezier(.2,.9,.25,1)}
+.rbw{position:relative;isolation:isolate}
+.rbw{padding-bottom:16px}
+.rb{position:absolute;left:14px;bottom:8px;height:5px;border-radius:3px}
+.enter .tile,.enter .big{animation:pop .45s cubic-bezier(.2,.9,.3,1.4) both}
+.enter .tile:nth-child(2){animation-delay:.06s}.enter .tile:nth-child(3){animation-delay:.12s}
+@keyframes pop{from{transform:scale(.85);opacity:0}to{transform:none;opacity:1}}
+.n.bump{animation:bump .35s ease-out}
+@keyframes bump{40%{transform:scale(1.18)}}
+/* App instalada: pantalla completa, sin marco de teléfono, respetando la muesca y la barra de inicio */
+html,body{height:100%;overscroll-behavior:none}
+body{padding:0;display:block;background:#071f4d;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+input{-webkit-user-select:text;user-select:text}
+.phone{width:100%;max-width:560px;margin:0 auto;height:100dvh;min-height:0;border:0;border-radius:0;box-shadow:none}
+.status{display:none}
+main{padding:calc(env(safe-area-inset-top) + 8px) 16px 16px}
+nav{padding-bottom:calc(env(safe-area-inset-bottom) + 8px)}
+.sheet form{padding-bottom:calc(env(safe-area-inset-bottom) + 20px);max-height:92dvh;overflow-y:auto}
+.backup{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:24px 0 8px}
+.backup button,.backup label{border-radius:999px;padding:10px 16px;min-height:44px;background:var(--card);border:1px solid var(--line);color:#fff;font-size:14px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center}
+.backup p{width:100%;text-align:center;color:var(--sub);font-size:13px;margin:4px 0 0}
+#toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 90px);transform:translateX(-50%);background:var(--sky);color:var(--deep);font-weight:700;padding:10px 18px;border-radius:999px;box-shadow:0 8px 24px #0006;opacity:0;pointer-events:none;transition:opacity .2s;z-index:20}
+#toast.on{opacity:1}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+
+
+<div class="phone">
+  <div class="status"><span id="clock">9:41</span><span class="island"></span><span>100%</span></div>
+  <main id="main"></main>
+  <nav role="tablist">
+    <button role="tab" data-tab="contar" aria-selected="true"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="10"/><path d="M12 7v10M7 12h10" stroke="#000" stroke-width="2.2" stroke-linecap="round"/></svg>Contar</button>
+    <button role="tab" data-tab="historial" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1" fill="currentColor"/><circle cx="4.5" cy="12" r="1" fill="currentColor"/><circle cx="4.5" cy="18" r="1" fill="currentColor"/></svg>Historial</button>
+    <button role="tab" data-tab="stats" aria-selected="false"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="12" width="4" height="9" rx="1"/><rect x="10" y="7" width="4" height="14" rx="1"/><rect x="17" y="3" width="4" height="18" rx="1"/></svg>Estadísticas</button>
+  </nav>
+  <div class="sheet" id="sheet">
+    <form id="addForm">
+      <div class="hd"><button type="button" id="cancel">Cancelar</button><b id="sheetTitle">Cargar a mano</b><button type="submit"><b>Guardar</b></button></div>
+      <div class="seg" id="seg" style="grid-template-columns:1fr 1fr 1fr"><button type="button" data-t="cerveza" aria-pressed="true">Cerveza</button><button type="button" data-t="fernet" aria-pressed="false">Fernet</button><button type="button" data-t="vino" aria-pressed="false">Vino</button></div>
+      <div id="beerOpts">
+        <div class="lab">Tamaño</div>
+        <div id="segS"></div>
+        <div class="lab">Tipo</div>
+        <div class="seg" id="segK"><button type="button" data-v="tirada" aria-pressed="true">Tirada (artesanal)</button><button type="button" data-v="industrial" aria-pressed="false">Industrial</button></div>
+        <div id="brandBox"><input id="brand" placeholder="Marca (ej. Imperial)" autocomplete="off" aria-label="Marca"><div class="chips" id="chips"></div></div>
+      </div>
+      <div id="wineOpts">
+        <div class="lab">Variedad</div>
+        <div id="segV"></div>
+      </div>
+      <div class="field" id="whenRow"><label for="when">Cuándo</label><input type="datetime-local" id="when"></div>
+      <div class="field"><span>Cantidad</span><div class="step"><button type="button" id="minus" aria-label="Menos">−</button><b id="qty">1</b><button type="button" id="plusq" aria-label="Más">+</button></div></div>
+      <button type="submit" class="go" id="go">Sumar</button>
+    </form>
+  </div>
+</div>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+{
+const KEY='cuantotome.v1';
+// La app es azul y celeste; cada bebida conserva su color propio: cerveza ámbar, fernet cobre, vino magenta.
+const T={cerveza:{n:'Cerveza',c:'#ffa41b',e:'🍺'},fernet:{n:'Fernet',c:'#e8875a',e:'🥃'},vino:{n:'Vino',c:'#ff4d8d',e:'🍷'}};
+const TYPES=Object.keys(T);
+const COPA_ML=150;
+const WINE={Tinto:['Malbec','Cabernet Sauvignon','Bonarda','Cabernet Franc','Syrah','Merlot','Pinot Noir','Blend'],Blanco:['Torrontés','Chardonnay','Sauvignon Blanc'],Otros:['Rosado','Espumante']};
+const WINE_COLOR={Tinto:'#ff4d8d',Blanco:'#f4e9a8',Otros:'#ffb3cf'};
+const wineGroup=v=>Object.keys(WINE).find(g=>WINE[g].includes(v))||'Tinto';
+const SIZE={
+ pinta:{n:'Pinta',g:'vaso',ml:500,c:'Pinta'},
+ lata269:{n:'Lata 269 ml',g:'lata',ml:269,c:'269'},lata354:{n:'Lata 354 ml',g:'lata',ml:354,c:'354'},lata473:{n:'Lata 473 ml',g:'lata',ml:473,c:'473'},lata710:{n:'Lata 710 ml',g:'lata',ml:710,c:'710'},
+ porron330:{n:'Porrón 330 ml',g:'botella',ml:330,c:'Porrón 330'},botella710:{n:'Botella 710 ml',g:'botella',ml:710,c:'710'},botella1000:{n:'Botella 1 L',g:'botella',ml:1000,c:'1 litro'}};
+// Las categorías de cerveza usan tonos de ámbar, como su bebida.
+const GROUP={vaso:{n:'Vaso',c:'#ffa41b'},lata:{n:'Lata',c:'#ffe0a3'},botella:{n:'Botella',c:'#d9730d'}};
+const SIZE_KEYS=Object.keys(SIZE);
+const KIND={tirada:{n:'Tirada',c:'#ffa41b'},industrial:{n:'Industrial',c:'#ffe0a3'}};
+const BRANDS=['Imperial','Andes','Stella Artois','Heineken','Patagonia','Corona'];
+const MES=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+const MESL=['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
+const icon={
+ cerveza:'<svg viewBox="0 0 56 56"><rect x="12" y="14" width="26" height="34" rx="4" fill="#f5a623"/><path d="M38 20h5a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4h-5" fill="none" stroke="#f5a623" stroke-width="4"/><path d="M10 16c0-6 5-9 9-8 2-3 9-3 11 0 4-1 9 2 9 7 0 2-1 3-3 3H12c-1 0-2-1-2-2z" fill="#fff8e7"/><path d="M19 26v16M26 26v16M33 26v16" stroke="#c97c00" stroke-width="2" stroke-linecap="round"/></svg>',
+ fernet:'<svg viewBox="0 0 56 56"><path d="M12 10h32l-3 38a3 3 0 0 1-3 3H18a3 3 0 0 1-3-3z" fill="#ffffff22" stroke="#d6d6d6" stroke-width="2"/><path d="M14.5 24h27l-2 24a2 2 0 0 1-2 2H18.5a2 2 0 0 1-2-2z" fill="#3b1a0c"/><path d="M14 18c4-3 8 2 14-1s9 0 14 1l-.5 6h-27z" fill="#c9a27a"/><rect x="21" y="30" width="8" height="8" rx="1.5" fill="#cfe8ff88" transform="rotate(-12 25 34)"/><rect x="30" y="36" width="7" height="7" rx="1.5" fill="#cfe8ff66" transform="rotate(10 33 40)"/></svg>',
+ vino:'<svg viewBox="0 0 56 56"><path d="M17 6h22c1 9 1 15-2 20a9 9 0 0 1-18 0c-3-5-3-11-2-20z" fill="#ffffff22" stroke="#d6d6d6" stroke-width="2"/><path d="M17.6 16h20.8c.2 4-.3 7.5-1.9 10a8 8 0 0 1-17 0c-1.6-2.5-2.1-6-1.9-10z" fill="#9b1c3e"/><path d="M28 35v12M20 49h16" stroke="#d6d6d6" stroke-width="2.5" stroke-linecap="round"/></svg>'
+};
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=s=>document.querySelector(s);
+const now=new Date();const YEAR=now.getFullYear();
+let tab='contar',year=YEAR,last=null;
+let pref={s:'pinta',k:'tirada',b:'',v:'Malbec'};
+let form={t:'cerveza',q:1,s:'pinta',k:'tirada',b:'',v:'Malbec',mode:'quick'};
+
+function sample(){
+  const out=[];let s=7;const r=()=>(s=(s*16807)%2147483647)/2147483647;
+  for(let d=new Date(YEAR,0,1);d<now;d.setDate(d.getDate()+1)){
+    const dow=d.getDay(),weekend=dow===5||dow===6,summer=[0,1,11].includes(d.getMonth());
+    if(r()<(weekend?.75:.18)){
+      const nb=Math.round(r()*(weekend?4:2)*(summer?1.4:1));
+      for(let i=0;i<nb;i++){const k=r()<.55?'tirada':'industrial';
+        out.push({t:'cerveza',d:+new Date(d.getFullYear(),d.getMonth(),d.getDate(),19+Math.floor(r()*5),Math.floor(r()*60)),q:1,s:k==='tirada'?'pinta':SIZE_KEYS[1+Math.floor(r()*7)],k,b:k==='industrial'?BRANDS[Math.floor(r()**2*6)]:''})}
+      if(r()<(weekend?.3:.12)){const g=r();const v=g<.55?'Malbec':WINE.Tinto.concat(WINE.Blanco,WINE.Otros)[Math.floor(r()*13)];out.push({t:'vino',d:+new Date(d.getFullYear(),d.getMonth(),d.getDate(),20+Math.floor(r()*2),Math.floor(r()*60)),q:1+(r()<.35?1:0),v})}
+      if(r()<(weekend?.55:.15))out.push({t:'fernet',d:+new Date(d.getFullYear(),d.getMonth(),d.getDate(),22+Math.floor(r()*2),Math.floor(r()*60)),q:1+(r()<.4?1:0)});
+    }
+  }
+  return out.filter(e=>e.d<=+now).map((e,i)=>({...e,id:i+1}));
+}
+let data;
+try{data=JSON.parse(localStorage.getItem(KEY))}catch{}
+try{pref={...pref,...JSON.parse(localStorage.getItem(KEY+'.pref'))}}catch{}
+if(!Array.isArray(data))data=[];
+// Entradas viejas sin tamaño ni tipo: se toman como pinta tirada.
+// La jarra ya no existe: lo que se cargó como jarra pasa a botella de 1 litro.
+const fixSize=v=>v==='jarra'?'botella1000':SIZE[v]?v:'pinta';
+pref.s=fixSize(pref.s);
+for(const e of data)if(e.t==='vino'&&!e.v)e.v='Malbec';else if(e.t==='cerveza'){e.s=fixSize(e.s);e.k=KIND[e.k]?e.k:'tirada';e.b=e.b||''}
+let nextId=data.reduce((m,e)=>Math.max(m,e.id),0)+1;
+function save(){try{localStorage.setItem(KEY,JSON.stringify(data));localStorage.setItem(KEY+'.pref',JSON.stringify(pref))}catch{}}
+
+const sameDay=(a,b)=>a.getFullYear()===b.getFullYear()&&a.getMonth()===b.getMonth()&&a.getDate()===b.getDate();
+const inYear=y=>data.filter(e=>new Date(e.d).getFullYear()===y);
+const sum=(arr,t)=>arr.filter(e=>!t||e.t===t).reduce((a,e)=>a+e.q,0);
+const liters=arr=>arr.filter(e=>e.t==='cerveza').reduce((a,e)=>a+e.q*SIZE[e.s].ml/1000,0);
+const wineLiters=arr=>sum(arr,'vino')*COPA_ML/1000;
+function monthly(y){const m=Array.from({length:12},()=>({cerveza:0,fernet:0,vino:0}));for(const e of inYear(y))m[new Date(e.d).getMonth()][e.t]+=e.q;return m}
+function weekly(y,t){const st=new Date(y,0,1),en=new Date(y+1,0,1),u=Math.min(Math.max(+now,+st),+en);const days=Math.max(Math.floor((u-st)/864e5),1);return sum(inYear(y),t)/(days/7)}
+const fmt1=n=>n.toLocaleString('es-AR',{maximumFractionDigits:1,minimumFractionDigits:1});
+const fmtL=n=>n.toLocaleString('es-AR',{maximumFractionDigits:1});
+const hhmm=d=>d.toLocaleTimeString('es-AR',{hour:'2-digit',minute:'2-digit',hour12:false});
+const beerLabel=e=>`${SIZE[e.s].n} · ${e.k==='industrial'?(e.b?esc(e.b):'Industrial'):'Tirada'}`;
+// Fila con una barra de fondo proporcional al valor (rb = row bar).
+const barRow=(name,val,max,color,txt,dot=color)=>`<div class="row rbw"><i class="rb" style="width:calc((100% - 28px) * ${Math.max(val/max,.02).toFixed(3)});background:${color}"></i><span class="dot" style="background:${dot}"></span>${name}<span class="t">${txt}</span></div>`;
+const label=e=>e.t==='cerveza'?beerLabel(e):e.t==='vino'?`Copa · ${esc(e.v)}`:'Fernet';
+const prefLabel=()=>`${SIZE[pref.s].n.toLowerCase()} ${pref.k==='industrial'?(pref.b||'industrial'):'tirada'}`;
+
+function viewContar(){
+  const today=data.filter(e=>sameDay(new Date(e.d),now)),yr=inYear(YEAR);
+  const line=t=>`Hoy: ${sum(today,t)} · Año: ${sum(yr,t)}`;
+  const sub={cerveza:`${line('cerveza')}<br>${fmtL(liters(yr))} litros en el año`,fernet:line('fernet'),vino:`${line('vino')}<br>${fmtL(wineLiters(yr))} litros en el año`};
+  return `<div class="title">¿Cuánto tomé?</div>`+
+  TYPES.map(t=>`<button class="drink ${t}" data-add="${t}" aria-label="Sumar ${T[t].n.toLowerCase()}">${icon[t]}<span><b>+1 ${T[t].n}</b><small>${sub[t]}</small></span><span class="plus">+</span></button>`).join('')+
+  `<button class="undo" style="background:#f5a62326;color:var(--beer)" data-repeat>⚡ Otra ${esc(prefLabel())}</button>`+
+  (last?`<button class="undo" id="undo">↩ Deshacer ${label(last).toLowerCase()}</button>`:'')+
+  `<div class="big"><div class="n">${sum(yr)}</div><p>tragos en ${YEAR}</p></div>`;
+}
+function viewHist(){
+  let h=`<div class="title">Historial <button id="openAdd" style="color:var(--blue)">+ Agregar</button></div>`;
+  if(!data.length)return h+`<div class="empty">Todavía no hay nada.<br>Sumá tu primera cerveza, fernet o copa de vino desde Contar.</div>`+backupHTML();
+  const sorted=[...data].sort((a,b)=>b.d-a.d),groups=new Map();
+  for(const e of sorted.slice(0,300)){const d=new Date(e.d),k=new Date(d.getFullYear(),d.getMonth(),d.getDate()).getTime();(groups.get(k)||groups.set(k,[]).get(k)).push(e)}
+  for(const [k,items] of groups){
+    const lab=new Date(k).toLocaleDateString('es-AR',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+    h+=`<div class="sec">${lab[0].toUpperCase()+lab.slice(1)}</div><div class="list">`+items.map(e=>`<div class="row"><span class="dot ${e.t}"></span><span>${e.q>1?e.q+' × ':''}${label(e)}</span><span class="t">${hhmm(new Date(e.d))}</span><button class="del" data-del="${e.id}" aria-label="Borrar">Borrar</button></div>`).join('')+`</div>`;
+  }
+  return h+backupHTML();
+}
+function viewStats(){
+  const years=[...new Set(data.map(e=>new Date(e.d).getFullYear())).add(YEAR)].sort((a,b)=>b-a);
+  const yr=inYear(year),m=monthly(year),tot=m.map(x=>x.cerveza+x.fernet+x.vino),max=Math.max(...tot,1);
+  const top=tot.reduce((b,v,i)=>v>tot[b]?i:b,0);
+  const beers=yr.filter(e=>e.t==='cerveza'),nb=sum(beers)||1;
+  const by=(f)=>{const o={};for(const e of beers)o[f(e)]=(o[f(e)]||0)+e.q;return o};
+  const kinds=by(e=>e.k),groups=by(e=>SIZE[e.s].g),sizes=by(e=>e.s);
+  const brands=Object.entries(by(e=>e.k==='industrial'?(e.b||'Sin marca'):'')).filter(([b])=>b).sort((a,b)=>b[1]-a[1]).slice(0,5);
+  let h=`<div class="title">Estadísticas <div class="yp"><button id="yearBtn" aria-haspopup="listbox" aria-expanded="false" aria-label="Elegir año">${year}<svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="ym" id="yearMenu" role="listbox" hidden>${years.map(y=>`<button role="option" data-year="${y}" aria-selected="${y===year}">${y}${y===year?'<svg viewBox="0 0 14 10" aria-hidden="true"><path d="M1.5 5l3.5 3.5 7.5-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>':''}</button>`).join('')}</div></div></div>
+  <div class="tiles tiles3">${TYPES.map(t=>`<div class="tile ${t}"><small>${T[t].n}</small><div class="n">${sum(yr,t)}</div><small>${t==='cerveza'?fmtL(liters(yr))+' L<br>':t==='vino'?fmtL(wineLiters(yr))+' L<br>':'<br>'}${fmt1(weekly(year,t))} por semana</small></div>`).join('')}</div>`;
+  if(tot[top]>0)h+=`<div class="list" style="margin-top:10px"><div class="row">Mes más fuerte<span class="t">${MESL[top]} (${tot[top]})</span></div></div>`;
+  h+=`<div class="sec">Por mes</div><div class="chart"><div class="bars">${m.map(x=>`<div class="bar" title="${x.cerveza} cervezas, ${x.fernet} fernets, ${x.vino} copas de vino">${TYPES.map(t=>`<i style="height:${x[t]/max*100}%;background:${T[t].c}"></i>`).join('')}</div>`).join('')}</div>
+  <div class="lbl">${MES.map(x=>`<span>${x}</span>`).join('')}</div>
+  <div class="key">${TYPES.map(t=>`<span><i class="dot ${t}"></i>${T[t].n}</span>`).join('')}</div></div>`;
+  if(beers.length){
+    const pct=v=>Math.round((v||0)/nb*100);
+    h+=`<div class="sec">Cervezas: tipo y envase</div><div class="chart" style="padding:12px 14px">
+      <div class="meter"><i style="width:${pct(kinds.tirada)}%;background:${KIND.tirada.c}"></i><i style="width:${pct(kinds.industrial)}%;background:${KIND.industrial.c}"></i></div>
+      <div class="split"><span>Tirada ${kinds.tirada||0} (${pct(kinds.tirada)}%)</span><span>Industrial ${kinds.industrial||0} (${pct(kinds.industrial)}%)</span></div>
+      <div class="meter" style="margin-top:14px">${Object.keys(GROUP).map(g=>`<i style="width:${pct(groups[g])}%;background:${GROUP[g].c}"></i>`).join('')}</div>
+      <div class="split">${Object.keys(GROUP).map(g=>`<span>${GROUP[g].n} ${groups[g]||0}</span>`).join('')}</div></div>
+      <div class="sec">Por tamaño</div><div class="list">${(()=>{const mx=Math.max(...SIZE_KEYS.map(k=>sizes[k]||0));return SIZE_KEYS.filter(k=>sizes[k]).map(k=>barRow(SIZE[k].n,sizes[k],mx,GROUP[SIZE[k].g].c,sizes[k])).join('')})()}</div>`;
+    if(brands.length)h+=`<div class="sec">Marcas industriales más tomadas</div><div class="list">${brands.map(([b,n])=>barRow(esc(b),n,brands[0][1],T.cerveza.c,n)).join('')}</div>`;
+  }
+  const wines=yr.filter(e=>e.t==='vino');
+  if(wines.length){
+    const vc={};for(const e of wines)vc[e.v]=(vc[e.v]||0)+e.q;
+    const nw=sum(wines),vlist=Object.entries(vc).sort((a,b)=>b[1]-a[1]);
+    const gc={};for(const [v,n] of vlist)gc[wineGroup(v)]=(gc[wineGroup(v)]||0)+n;
+    h+=`<div class="sec">Vino: variedades</div><div class="chart" style="padding:12px 14px">
+      <div class="meter">${Object.keys(WINE).map(g=>`<i style="width:${Math.round((gc[g]||0)/nw*100)}%;background:${WINE_COLOR[g]}"></i>`).join('')}</div>
+      <div class="split">${Object.keys(WINE).map(g=>`<span>${g==='Otros'?'Rosado/espum.':g} ${gc[g]||0}</span>`).join('')}</div></div>
+      <div class="list" style="margin-top:10px">${vlist.map(([v,n])=>barRow(esc(v),n,vlist[0][1],WINE_COLOR[wineGroup(v)],`${n} ${n===1?'copa':'copas'}`)).join('')}</div>`;
+  }
+  const rows=m.map((x,i)=>tot[i]?`<div class="row">${MESL[i]}<span class="t">${TYPES.map(t=>`<span class="mo"><span class="e">${T[t].e}</span>${x[t]}</span>`).join('')}</span></div>`:'').join('');
+  if(rows)h+=`<div class="sec">Mes a mes</div><div class="list">${rows}</div>`;
+  return h;
+}
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const shown={};// último valor mostrado de cada número, para contar desde ahí
+let lastView='';
+function countUp(el,key){
+  const to=parseInt(el.textContent,10);if(isNaN(to))return;
+  const from=shown[key]??0;shown[key]=to;
+  if(calm||from===to)return;
+  if(Math.abs(to-from)<=3&&from>0){el.classList.add('bump');return}
+  const t0=performance.now(),dur=900;
+  const step=t=>{const k=Math.min((t-t0)/dur,1),e=1-(1-k)**3;el.textContent=Math.round(from+(to-from)*e);if(k<1)requestAnimationFrame(step)};
+  el.textContent=from;requestAnimationFrame(step);
+}
+function animate(fresh){
+  $('#main').classList.toggle('enter',fresh&&!calm);
+  document.querySelectorAll('#main .n').forEach((el,i)=>countUp(el,tab+year+i));
+  if(calm||!fresh)return;
+  const bars=[...document.querySelectorAll('#main .bar i')],meters=[...document.querySelectorAll('#main .meter i, #main .rb')];
+  bars.forEach((el,i)=>{el.dataset.h=el.style.height;el.style.height='0';el.style.transitionDelay=Math.floor(i/3)*45+'ms'});
+  meters.forEach(el=>{el.dataset.w=el.style.width;el.style.width='0'});
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{bars.forEach(el=>el.style.height=el.dataset.h);meters.forEach(el=>el.style.width=el.dataset.w)}));
+}
+function backupHTML(){
+  return `<div class="backup"><button id="exportBtn">Guardar respaldo</button><label for="importFile">Recuperar respaldo</label><input type="file" id="importFile" accept="application/json,.json" hidden><p>Tus datos quedan solo en este teléfono. Guardá un respaldo de vez en cuando.</p></div>`;
+}
+function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('on'),2200)}
+async function exportData(){
+  const json=JSON.stringify({app:'cuantotome',version:1,exported:new Date().toISOString(),data},null,1);
+  const name=`cuanto-tome-${localISO(new Date()).slice(0,10)}.json`;
+  const file=new File([json],name,{type:'application/json'});
+  try{if(navigator.canShare?.({files:[file]})){await navigator.share({files:[file],title:'Respaldo ¿Cuánto tomé?'});return}}catch(e){if(e.name==='AbortError')return}
+  const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);toast('Respaldo guardado');
+}
+function importData(file){
+  const r=new FileReader();
+  r.onload=()=>{try{const o=JSON.parse(r.result);const arr=Array.isArray(o)?o:o.data;if(!Array.isArray(arr))throw 0;
+    const ok=arr.filter(e=>e&&T[e.t]&&typeof e.d==='number'&&e.q>0);
+    const seen=new Set(data.map(e=>e.t+e.d));let n=0;
+    for(const e of ok)if(!seen.has(e.t+e.d)){data.push({...e,id:nextId++});n++}
+    save();render();toast(n?`Recuperé ${n} ${n===1?'entrada':'entradas'}`:'No había nada nuevo')}catch{toast('Ese archivo no es un respaldo válido')}};
+  r.readAsText(file);
+}
+function render(){
+  $('#main').innerHTML=tab==='contar'?viewContar():tab==='historial'?viewHist():viewStats();
+  const view=tab+year;animate(view!==lastView);lastView=view;
+  document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===tab));
+  $('#clock').textContent=hhmm(new Date());
+}
+function add(en){en.id=nextId++;data.push(en);last=en;save();navigator.vibrate?.(20);render()}
+
+document.querySelector('nav').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(b&&b.dataset.tab!==tab){for(const k in shown)if(k.startsWith('stats'))delete shown[k];lastView='';tab=b.dataset.tab;$('#main').scrollTop=0;render()}});
+$('#main').addEventListener('click',e=>{
+  const a=e.target.closest('[data-add]');
+  if(a){if(a.dataset.add==='fernet')add({t:'fernet',d:Date.now(),q:1});else openSheet('quick',a.dataset.add);return}
+  if(e.target.closest('[data-repeat]')){add({t:'cerveza',d:Date.now(),q:1,s:pref.s,k:pref.k,b:pref.k==='industrial'?pref.b:''});return}
+  if(e.target.closest('#undo')&&last){data=data.filter(x=>x.id!==last.id);last=null;save();render();return}
+  const d=e.target.closest('[data-del]');
+  if(d){const id=+d.dataset.del;data=data.filter(x=>x.id!==id);if(last?.id===id)last=null;save();render();return}
+  if(e.target.closest('#openAdd'))openSheet('manual');
+  if(e.target.closest('#exportBtn'))exportData();
+});
+function setYearMenu(open){const m=$('#yearMenu'),b=$('#yearBtn');if(!m)return;m.hidden=!open;b.setAttribute('aria-expanded',open);if(open)m.querySelector('[aria-selected=true]')?.focus()}
+$('#main').addEventListener('change',e=>{if(e.target.id==='importFile'&&e.target.files[0]){importData(e.target.files[0]);e.target.value=''}});
+$('#main').addEventListener('click',e=>{
+  if(e.target.closest('#yearBtn')){setYearMenu($('#yearMenu').hidden);return}
+  const o=e.target.closest('[data-year]');
+  if(o){year=+o.dataset.year;for(const k in shown)if(k.startsWith('stats'))delete shown[k];render();$('#yearBtn')?.focus();return}
+});
+document.addEventListener('click',e=>{if(!e.target.closest('.yp'))setYearMenu(false)});
+document.addEventListener('keydown',e=>{
+  const m=$('#yearMenu');if(!m||m.hidden)return;
+  if(e.key==='Escape'){setYearMenu(false);$('#yearBtn').focus()}
+  if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();const opts=[...m.querySelectorAll('button')],i=opts.indexOf(document.activeElement);opts[(i+(e.key==='ArrowDown'?1:-1)+opts.length)%opts.length].focus()}
+});
+
+const pad=n=>String(n).padStart(2,'0');
+const localISO=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+function usedBrands(){const c={};for(const e of data)if(e.b)c[e.b]=(c[e.b]||0)+1;for(const b of BRANDS)c[b]=c[b]||0;return Object.keys(c).sort((a,b)=>c[b]-c[a]).slice(0,6)}
+function syncForm(){
+  $('#qty').textContent=form.q;
+  const pr=(sel,v)=>document.querySelectorAll(sel+' button').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.t||b.dataset.v)===v));
+  pr('#seg',form.t);pr('#segK',form.k);
+  $('#segS').innerHTML=Object.keys(GROUP).map(g=>`<div class="sgrp"><span>${GROUP[g].n}</span><div class="chips">${SIZE_KEYS.filter(k=>SIZE[k].g===g).map(k=>`<button type="button" data-v="${k}" ${k===form.s?'style="background:#7dd3fc;color:#06204a"':''}>${SIZE[k].c}</button>`).join('')}</div></div>`).join('');
+  $('#seg').hidden=form.mode==='quick';$('#whenRow').hidden=form.mode==='quick';
+  $('#beerOpts').hidden=form.t!=='cerveza';$('#wineOpts').hidden=form.t!=='vino';
+  $('#segV').innerHTML=Object.keys(WINE).map(g=>`<div class="sgrp"><span>${g}</span><div class="chips">${WINE[g].map(v=>`<button type="button" data-v="${esc(v)}" ${v===form.v?'style="background:#7dd3fc;color:#06204a"':''}>${esc(v)}</button>`).join('')}</div></div>`).join('');$('#brandBox').hidden=form.k!=='industrial';
+  $('#chips').innerHTML=usedBrands().map(b=>`<button type="button" data-b="${esc(b)}" ${b===form.b?'style="background:#7dd3fc;color:#06204a"':''}>${esc(b)}</button>`).join('');
+  $('#sheetTitle').textContent=form.mode==='quick'?(form.t==='vino'?'Sumar copa de vino':'Sumar cerveza'):'Cargar a mano';
+  const what=form.t==='fernet'?'fernet':form.t==='vino'?`${form.q>1?'copas':'copa'} de ${form.v.toLowerCase()}`:`${SIZE[form.s].n.toLowerCase()} ${form.k==='industrial'?(form.b||'industrial'):'tirada'}`;
+  
+  $('#go').textContent=`Sumar ${form.q>1?form.q+' × ':''}${what}`;
+}
+function openSheet(mode,t='cerveza'){form={t,q:1,s:pref.s,k:pref.k,b:pref.b,v:pref.v||'Malbec',mode};$('#brand').value=form.b;$('#when').value=localISO(new Date());$('#when').max=localISO(new Date());syncForm();$('#sheet').classList.add('on')}
+$('#seg').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(b){form.t=b.dataset.t;syncForm()}});
+$('#segS').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(b){form.s=b.dataset.v;syncForm()}});
+$('#segK').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(b){form.k=b.dataset.v;syncForm()}});
+$('#segV').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(b){form.v=b.dataset.v;syncForm()}});
+$('#chips').addEventListener('click',e=>{const b=e.target.closest('[data-b]');if(b){form.b=b.dataset.b;$('#brand').value=form.b;syncForm()}});
+$('#brand').addEventListener('input',e=>{form.b=e.target.value.trim();syncForm()});
+$('#minus').addEventListener('click',()=>{form.q=Math.max(1,form.q-1);syncForm()});
+$('#plusq').addEventListener('click',()=>{form.q=Math.min(30,form.q+1);syncForm()});
+$('#cancel').addEventListener('click',()=>$('#sheet').classList.remove('on'));
+$('#addForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  let d=Date.now();if(form.mode==='manual'&&$('#when').value)d=Math.min(+new Date($('#when').value),Date.now());
+  const en={t:form.t,d,q:form.q};
+  if(form.t==='cerveza'){Object.assign(en,{s:form.s,k:form.k,b:form.k==='industrial'?form.b:''});pref={...pref,s:form.s,k:form.k,b:form.b}}
+  if(form.t==='vino'){en.v=form.v;pref={...pref,v:form.v}}
+  $('#sheet').classList.remove('on');add(en);
+});
+
+render();
+if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+}
+</script>
+</body>
+</html>

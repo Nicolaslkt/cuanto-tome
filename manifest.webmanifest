@@ -1,0 +1,17 @@
+{
+  "name": "¿Cuánto tomé?",
+  "short_name": "Cuánto tomé",
+  "description": "Contá las cervezas, fernets y copas de vino que tomás en el año.",
+  "lang": "es-AR",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#071f4d",
+  "theme_color": "#1659b8",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
